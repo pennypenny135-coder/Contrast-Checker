@@ -19,21 +19,28 @@ const gradeStyles: Record<OverallGrade, string> = {
   AAA: "bg-emerald-600 text-white ring-emerald-700",
 };
 
+const gradeLabels: Record<OverallGrade, string> = {
+  Fail: "未通過",
+  "AA Large": "AA（僅限大文字）",
+  AA: "AA",
+  AAA: "AAA",
+};
+
 export default function ContrastResults({ ratio, fixSuggestion, onApplyFix }: Props) {
   const results = evaluateWcag(ratio);
   const grade = overallGrade(ratio);
 
   const cards = [
-    { key: "aaNormal", title: "AA · Normal text", need: THRESHOLDS.aaNormal, pass: results.aaNormal },
-    { key: "aaLarge", title: "AA · Large text", need: THRESHOLDS.aaLarge, pass: results.aaLarge },
-    { key: "aaaNormal", title: "AAA · Normal text", need: THRESHOLDS.aaaNormal, pass: results.aaaNormal },
-    { key: "aaaLarge", title: "AAA · Large text", need: THRESHOLDS.aaaLarge, pass: results.aaaLarge },
+    { key: "aaNormal", title: "AA · 一般文字", need: THRESHOLDS.aaNormal, pass: results.aaNormal },
+    { key: "aaLarge", title: "AA · 大文字", need: THRESHOLDS.aaLarge, pass: results.aaLarge },
+    { key: "aaaNormal", title: "AAA · 一般文字", need: THRESHOLDS.aaaNormal, pass: results.aaaNormal },
+    { key: "aaaLarge", title: "AAA · 大文字", need: THRESHOLDS.aaaLarge, pass: results.aaaLarge },
   ];
 
   return (
     <section aria-labelledby="results-heading" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
       <h2 id="results-heading" className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-        Contrast ratio
+        對比度
       </h2>
       <div className="mt-2 flex flex-wrap items-center gap-3">
         <p className="text-5xl font-bold tabular-nums tracking-tight text-slate-900" aria-live="polite">
@@ -42,7 +49,7 @@ export default function ContrastResults({ ratio, fixSuggestion, onApplyFix }: Pr
         <span
           className={`rounded-full px-3 py-1 text-sm font-semibold ring-1 ring-inset ${gradeStyles[grade]}`}
         >
-          {grade === "Fail" ? "Fail" : grade === "AA Large" ? "AA (large text only)" : grade}
+          {gradeLabels[grade]}
         </span>
       </div>
 
@@ -54,7 +61,7 @@ export default function ContrastResults({ ratio, fixSuggestion, onApplyFix }: Pr
             aria-hidden="true"
           />
           <p className="min-w-0 flex-1 text-sm text-indigo-900">
-            Nearest compliant text color:{" "}
+            最接近的合格文字顏色：{" "}
             <span className="font-mono font-semibold">{fixSuggestion}</span>
           </p>
           <button
@@ -62,7 +69,7 @@ export default function ContrastResults({ ratio, fixSuggestion, onApplyFix }: Pr
             onClick={onApplyFix}
             className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-300"
           >
-            Fix for AA
+            修正為 AA
           </button>
         </div>
       )}
@@ -77,7 +84,7 @@ export default function ContrastResults({ ratio, fixSuggestion, onApplyFix }: Pr
           >
             <div>
               <p className="text-sm font-semibold text-slate-900">{c.title}</p>
-              <p className="text-xs text-slate-600">Requires ≥ {c.need}:1</p>
+              <p className="text-xs text-slate-600">要求 ≥ {c.need}:1</p>
             </div>
             <span
               className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold ${
@@ -85,7 +92,7 @@ export default function ContrastResults({ ratio, fixSuggestion, onApplyFix }: Pr
               }`}
             >
               <span aria-hidden="true">{c.pass ? "✓" : "✕"}</span>
-              {c.pass ? "Pass" : "Fail"}
+              {c.pass ? "通過" : "未通過"}
             </span>
           </li>
         ))}

@@ -53,7 +53,7 @@ export default function ColorInput({ id, label, value, onChange }: Props) {
       <div className="flex items-stretch gap-2">
         <input
           type="color"
-          aria-label={`${label} color picker`}
+          aria-label={`${label}色彩選擇器`}
           value={value.toLowerCase()}
           onChange={(e) => {
             setDraft(null);
@@ -84,7 +84,7 @@ export default function ColorInput({ id, label, value, onChange }: Props) {
           onClick={copy}
           className="w-20 shrink-0 rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300"
         >
-          {copied ? "Copied!" : "Copy"}
+          {copied ? "已複製！" : "複製"}
         </button>
       </div>
       <p
@@ -92,7 +92,7 @@ export default function ColorInput({ id, label, value, onChange }: Props) {
         role={invalid ? "alert" : undefined}
         className="mt-1.5 min-h-5 text-xs text-amber-700"
       >
-        {invalid ? "Enter a 3- or 6-digit HEX code, e.g. #FFF or #1A2B3C. Showing the last valid color." : ""}
+        {invalid ? "請輸入 3 位或 6 位的 HEX 色碼，例如 #FFF 或 #1A2B3C。目前顯示的是上一個有效的顏色。" : ""}
       </p>
     </div>
   );

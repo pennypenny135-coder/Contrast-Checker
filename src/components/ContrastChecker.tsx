@@ -27,19 +27,19 @@ export default function ContrastChecker() {
         >
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 id="colors-heading" className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-              Colors
+              顏色
             </h2>
             <button
               type="button"
               onClick={swap}
               className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300"
             >
-              <span aria-hidden="true">⇅</span> Swap colors
+              <span aria-hidden="true">⇅</span> 交換顏色
             </button>
           </div>
           <div className="space-y-2">
-            <ColorInput id="fg" label="Text color (foreground)" value={fg} onChange={setFg} />
-            <ColorInput id="bg" label="Background color" value={bg} onChange={setBg} />
+            <ColorInput id="fg" label="文字顏色（前景）" value={fg} onChange={setFg} />
+            <ColorInput id="bg" label="背景顏色" value={bg} onChange={setBg} />
           </div>
         </section>
 
